@@ -1837,9 +1837,9 @@
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
   </button>
 
-  <!-- Hidden YouTube Background Music Player (starts at 22s) -->
+  <!-- Hidden YouTube Background Music Player (starts at 22s, pre-loaded for instant autoplay) -->
   <div id="ytBgmWrap" aria-hidden="true" style="position:fixed;width:200px;height:200px;overflow:hidden;opacity:0.001;pointer-events:none;bottom:0;left:-9999px;">
-    <div id="ytBgmPlayer"></div>
+    <iframe id="ytBgmPlayer" width="200" height="200" src="https://www.youtube.com/embed/4Wxi4sVCeo0?enablejsapi=1&amp;autoplay=1&amp;start=22&amp;playsinline=1&amp;controls=0&amp;rel=0&amp;modestbranding=1&amp;loop=1&amp;playlist=4Wxi4sVCeo0" allow="autoplay; encrypted-media" frameborder="0" title="Background Music"></iframe>
   </div>
 
   <!-- Floating Music Toggle -->
@@ -2203,25 +2203,16 @@
 
       window.onYouTubeIframeAPIReady = function () {
         ytPlayer = new YT.Player('ytBgmPlayer', {
-          height: '200',
-          width: '200',
-          videoId: YT_VIDEO_ID,
-          playerVars: {
-            autoplay: 0,
-            controls: 0,
-            disablekb: 1,
-            fs: 0,
-            modestbranding: 1,
-            playsinline: 1,
-            rel: 0,
-            start: YT_START_SEC
-          },
           events: {
             onReady: function () {
               ytReady = true;
               if (wantPlay) {
-                ytPlayer.seekTo(YT_START_SEC, true);
-                ytPlayer.playVideo();
+                try {
+                  ytPlayer.unMute();
+                  ytPlayer.setVolume(100);
+                  ytPlayer.seekTo(YT_START_SEC, true);
+                  ytPlayer.playVideo();
+                } catch {}
               }
             },
             onStateChange: function (e) {
@@ -2246,6 +2237,8 @@
         wantPlay = true;
         if (ytReady && ytPlayer && typeof ytPlayer.playVideo === 'function') {
           try {
+            ytPlayer.unMute();
+            ytPlayer.setVolume(100);
             const cur = ytPlayer.getCurrentTime ? ytPlayer.getCurrentTime() : 0;
             if (!cur || cur < YT_START_SEC - 1) {
               ytPlayer.seekTo(YT_START_SEC, true);
@@ -2254,6 +2247,15 @@
           } catch {}
         }
       }
+
+      /* Unlock autoplay on first user gesture anywhere if browser initially blocked it */
+      function unlockBgmOnGesture() {
+        if (!isPlaying && wantPlay) {
+          startBgm();
+        }
+      }
+      document.addEventListener('pointerdown', unlockBgmOnGesture, { passive: true });
+      document.addEventListener('touchstart', unlockBgmOnGesture, { passive: true });
 
       function stopBgm() {
         wantPlay = false;
