@@ -9,10 +9,12 @@
   <meta property="og:site_name" content="Sam &amp; Anna Wedding" />
   <meta property="og:title" content="Sam Mathew &amp; Anna Joju | The Wedding" />
   <meta property="og:description" content="Thursday, 14 January 2027 · 11:00 AM — St. George Syro-Malabar Forane Church, Vellayamkudi." />
-  <meta property="og:image" content="assets/cover-couple.jpg" />
+  <meta property="og:image" content="https://sammathew-annajoju.vercel.app/assets/og-cover.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Sam Mathew &amp; Anna Joju | The Wedding" />
   <meta name="twitter:description" content="Thursday, 14 January 2027 · 11:00 AM — St. George Syro-Malabar Forane Church, Vellayamkudi." />
+  <meta name="twitter:image" content="https://sammathew-annajoju.vercel.app/assets/og-cover.jpg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -167,7 +169,7 @@
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
-      padding: clamp(32px, 6vh, 64px) 24px;
+      padding: clamp(28px, 5vh, 52px) 24px clamp(26px, 4.5vh, 44px);
       background: #f2f8fd;
       transition: opacity 1s ease, visibility 1s ease;
       overflow: hidden;
@@ -229,11 +231,12 @@
       z-index: 2;
       background: linear-gradient(
         180deg,
-        rgba(242, 248, 253, 0.88) 0%,
-        rgba(242, 248, 253, 0.14) 24%,
-        rgba(242, 248, 253, 0.10) 58%,
-        rgba(242, 248, 253, 0.86) 80%,
-        rgba(242, 248, 253, 0.96) 100%
+        rgba(242, 248, 253, 0.90) 0%,
+        rgba(242, 248, 253, 0.14) 22%,
+        rgba(242, 248, 253, 0.08) 50%,
+        rgba(242, 248, 253, 0.72) 66%,
+        rgba(242, 248, 253, 0.94) 78%,
+        rgba(242, 248, 253, 0.98) 100%
       );
       pointer-events: none;
     }
@@ -250,15 +253,28 @@
       position: relative;
       z-index: 4;
       text-align: center;
-      text-shadow: 0 2px 14px rgba(242, 248, 253, 0.95);
+      text-shadow: 0 2px 16px rgba(255, 255, 255, 0.98), 0 0 8px rgba(242, 248, 253, 0.95);
+    }
+
+    .gate-cta {
+      margin-top: auto;
+      padding-top: 24px;
     }
 
     .gate-cross {
-      font-family: 'Cinzel', serif;
-      font-size: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       color: var(--gold);
       margin-bottom: 10px;
-      letter-spacing: 0.1em;
+    }
+
+    .hl-cross {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold2);
+      margin-bottom: 12px;
     }
 
     .gate-eyebrow {
@@ -294,7 +310,7 @@
       width: 52px;
       height: 1px;
       background: rgba(169, 128, 60, 0.65);
-      margin: 16px auto 14px;
+      margin: 12px auto 10px;
     }
 
     .gate-date {
@@ -303,7 +319,7 @@
       font-size: clamp(15px, 3vw, 18px);
       letter-spacing: 0.08em;
       color: var(--ink2);
-      margin-bottom: 22px;
+      margin-bottom: 16px;
     }
 
     .open-btn {
@@ -1769,7 +1785,12 @@
     <div class="gate-frame" aria-hidden="true"></div>
 
     <div class="gate-top">
-      <div class="gate-cross">✝</div>
+      <div class="gate-cross" aria-hidden="true">
+        <svg width="16" height="22" viewBox="0 0 16 22" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round">
+          <line x1="8" y1="1.5" x2="8" y2="20.5"></line>
+          <line x1="2" y1="7.5" x2="14" y2="7.5"></line>
+        </svg>
+      </div>
       <div class="gate-eyebrow">The Wedding Celebration</div>
     </div>
 
@@ -1796,7 +1817,9 @@
   </nav>
 
   <!-- Film Sound Toggle (shown while hero video plays) -->
-  <button id="filmSoundBtn" type="button" aria-label="Mute or unmute the film" title="Toggle film sound">🔊</button>
+  <button id="filmSoundBtn" type="button" aria-label="Mute or unmute the film" title="Toggle film sound">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+  </button>
 
   <!-- Floating Music Toggle -->
   <div id="bgmBar">
@@ -1831,7 +1854,12 @@
     <!-- Section 2: Scripture Verse & Date Strip -->
     <section id="verse" class="verse-panel dark-panel">
       <div class="verse-inner reveal">
-        <div class="hl-cross">✝</div>
+        <div class="hl-cross" aria-hidden="true">
+          <svg width="18" height="24" viewBox="0 0 16 22" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round">
+            <line x1="8" y1="1.5" x2="8" y2="20.5"></line>
+            <line x1="2" y1="7.5" x2="14" y2="7.5"></line>
+          </svg>
+        </div>
         <div class="hl-eyebrow">HOLY MATRIMONY · 2027</div>
         <blockquote class="hl-verse">
           “So they are no longer two, but one flesh. Therefore what God has joined together, let no one separate.”
@@ -2030,8 +2058,11 @@
       <div class="wrap wishes-wrap">
         <div class="reveal">
           <div class="s-label">CELEBRATE WITH US</div>
-          <h2 class="s-title">Kindly <em>RSVP &amp; Blessings</em></h2>
+          <h2 class="s-title">Kindly <em>RSVP</em></h2>
           <div class="s-rule"></div>
+          <p class="rsvp-subtitle" style="font-style:italic;font-size:clamp(18px,2.3vw,21px);color:var(--ink2);line-height:1.6;margin-bottom:8px;">
+            Your presence and blessings would mean a lot to us.
+          </p>
         </div>
 
         <form id="rsvpForm" class="wform reveal">
@@ -2196,9 +2227,12 @@
         startBgm();
       }
 
+      const SOUND_ON_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>';
+      const SOUND_OFF_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>';
+
       filmSoundBtn.addEventListener('click', () => {
         heroVideo.muted = !heroVideo.muted;
-        filmSoundBtn.textContent = heroVideo.muted ? '🔇' : '🔊';
+        filmSoundBtn.innerHTML = heroVideo.muted ? SOUND_OFF_SVG : SOUND_ON_SVG;
       });
 
       heroVideo.addEventListener('ended', revealHeroNames);
@@ -2216,7 +2250,7 @@
         if (playPromise && typeof playPromise.catch === 'function') {
           playPromise.catch(() => {
             heroVideo.muted = true;
-            filmSoundBtn.textContent = '🔇';
+            filmSoundBtn.innerHTML = SOUND_OFF_SVG;
             heroVideo.play().catch(revealHeroNames);
           });
         }
