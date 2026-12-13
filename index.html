@@ -1821,9 +1821,14 @@
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
   </button>
 
+  <!-- Hidden YouTube Background Music Player (starts at 21s) -->
+  <div id="ytBgmWrap" aria-hidden="true" style="position:fixed;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;bottom:0;left:0;">
+    <div id="ytBgmPlayer"></div>
+  </div>
+
   <!-- Floating Music Toggle -->
   <div id="bgmBar">
-    <button id="bgmBtn" type="button" aria-label="Toggle music" title="Toggle ambient music">♫</button>
+    <button id="bgmBtn" type="button" aria-label="Toggle music" title="Toggle background music">♫</button>
   </div>
 
   <main id="main">
@@ -1934,7 +1939,7 @@
           <p class="invite-lead">
             With praise and thanksgiving to God Almighty, we joyfully invite you to celebrate the Holy Matrimony of our beloved children,
             <strong>Mr. Sam Mathew</strong>, son of Mr. Mathew Joseph and Mrs. Celin Mathew, Madukkavumkal House, Kattappana South P.O., Kattappana,
-            and <strong>Ms. Anna Joju</strong>, daughter of Mr. Joju P.D. and Mrs. Aasa Joju, Thelappilly Paramel House, Karuvannur P.O., Puthenthode.
+            and <strong>Ms. Anna Joju</strong>, daughter of Mr. Joju P.D. and Mrs. Aasa Joju, Thelappilly Paramel House, Karuvannur P.O., Irinjalakuda.
           </p>
         </div>
 
@@ -2027,7 +2032,7 @@
             </div>
             <div class="fam-address">
               Thelappilly Paramel House,<br />
-              Karuvannur P.O., Puthenthode
+              Karuvannur P.O., Irinjalakuda
             </div>
           </div>
         </div>
@@ -2161,50 +2166,83 @@
       }
       initPetals();
 
-      /* Soft Ambient Chime via Web Audio API */
-      let audioCtx = null;
-      let bgmTimer = null;
+      /* Background Music via YouTube IFrame API (video 4Wxi4sVCeo0 starting at 21s) */
+      const YT_VIDEO_ID = '4Wxi4sVCeo0';
+      const YT_START_SEC = 21;
+      let ytPlayer = null;
+      let ytReady = false;
+      let wantPlay = false;
       let isPlaying = false;
       const bgmBtn = document.getElementById('bgmBtn');
 
-      function playSoftNote(freq, duration) {
-        if (!audioCtx) return;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-        gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.035, audioCtx.currentTime + 0.3);
-        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + duration + 0.05);
+      function initYtApi() {
+        const tag = document.createElement('script');
+        tag.src = 'https://www.youtube.com/iframe_api';
+        document.head.appendChild(tag);
       }
 
-      function startBgm() {
-        if (isPlaying) return;
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContext) return;
-        if (!audioCtx) audioCtx = new AudioContext();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-        isPlaying = true;
-        bgmBtn.classList.add('playing');
+      window.onYouTubeIframeAPIReady = function () {
+        ytPlayer = new YT.Player('ytBgmPlayer', {
+          height: '1',
+          width: '1',
+          videoId: YT_VIDEO_ID,
+          playerVars: {
+            autoplay: 0,
+            controls: 0,
+            disablekb: 1,
+            fs: 0,
+            modestbranding: 1,
+            playsinline: 1,
+            rel: 0,
+            start: YT_START_SEC
+          },
+          events: {
+            onReady: function () {
+              ytReady = true;
+              if (wantPlay) {
+                ytPlayer.seekTo(YT_START_SEC, true);
+                ytPlayer.playVideo();
+              }
+            },
+            onStateChange: function (e) {
+              if (e.data === YT.PlayerState.PLAYING) {
+                isPlaying = true;
+                bgmBtn.classList.add('playing');
+              } else if (e.data === YT.PlayerState.PAUSED) {
+                isPlaying = false;
+                bgmBtn.classList.remove('playing');
+              } else if (e.data === YT.PlayerState.ENDED) {
+                ytPlayer.seekTo(YT_START_SEC, true);
+                ytPlayer.playVideo();
+              }
+            }
+          }
+        });
+      };
 
-        const notes = [261.63, 329.63, 392.00, 493.88, 523.25, 392.00, 329.63];
-        let step = 0;
-        playSoftNote(notes[step++ % notes.length], 2.6);
-        bgmTimer = setInterval(() => {
-          playSoftNote(notes[step++ % notes.length], 2.6);
-        }, 1800);
+      initYtApi();
+
+      function startBgm() {
+        wantPlay = true;
+        if (ytReady && ytPlayer && typeof ytPlayer.playVideo === 'function') {
+          try {
+            const cur = ytPlayer.getCurrentTime ? ytPlayer.getCurrentTime() : 0;
+            if (!cur || cur < YT_START_SEC - 1) {
+              ytPlayer.seekTo(YT_START_SEC, true);
+            }
+            ytPlayer.playVideo();
+          } catch {}
+        }
       }
 
       function stopBgm() {
+        wantPlay = false;
         isPlaying = false;
         bgmBtn.classList.remove('playing');
-        if (bgmTimer) {
-          clearInterval(bgmTimer);
-          bgmTimer = null;
+        if (ytReady && ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
+          try {
+            ytPlayer.pauseVideo();
+          } catch {}
         }
       }
 
