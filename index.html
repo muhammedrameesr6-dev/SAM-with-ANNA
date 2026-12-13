@@ -744,16 +744,22 @@
     }
 
     .hl-date-strip {
-      display: inline-grid;
-      grid-template-columns: repeat(4, minmax(74px, auto));
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      width: 100%;
+      max-width: 460px;
       border: 1px solid rgba(255, 255, 255, 0.25);
       background: rgba(18, 27, 46, 0.26);
     }
 
     .hl-ds-cell {
-      padding: 14px clamp(14px, 3vw, 26px);
+      padding: 14px 8px;
       text-align: center;
       border-right: 1px solid rgba(255, 255, 255, 0.2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
     }
 
     .hl-ds-cell:last-child {
@@ -762,11 +768,20 @@
 
     .hl-ds-val {
       font-family: 'Cormorant Garamond', Georgia, serif;
+      font-variant-numeric: lining-nums;
       font-size: clamp(22px, 3vw, 28px);
       font-weight: 400;
       color: #ffffff;
       line-height: 1.1;
       margin-bottom: 4px;
+      white-space: nowrap;
+    }
+
+    .hl-ds-ampm {
+      font-size: 0.6em;
+      letter-spacing: 0.08em;
+      margin-left: 3px;
+      vertical-align: baseline;
     }
 
     .hl-ds-lbl {
@@ -1885,7 +1900,7 @@
             <div class="hl-ds-lbl">YEAR</div>
           </div>
           <div class="hl-ds-cell">
-            <div class="hl-ds-val">11 AM</div>
+            <div class="hl-ds-val">11<span class="hl-ds-ampm">AM</span></div>
             <div class="hl-ds-lbl">CEREMONY</div>
           </div>
         </div>
